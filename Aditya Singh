@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future School</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ===============================
+           GLOBAL STYLES
+        ================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f9ff;
+            color: #222;
+            transition: 0.4s;
+        }
+
+        body.dark-mode {
+            background: #121212;
+            color: white;
+        }
+
+        /* ===============================
+           HEADER / NAVBAR
+        ================================== */
+        header {
+            background: #0d6efd;
+            color: white;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: yellow;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* ===============================
+           HERO SECTION
+        ================================== */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200')
+                center/cover no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            animation: fadeIn 2s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #0d6efd;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #084298;
+            transform: scale(1.05);
+        }
+
+        /* ===============================
+           SECTION COMMON STYLE
+        ================================== */
+        section {
+            padding: 70px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 35px;
+            color: #0d6efd;
+        }
+
+        body.dark-mode .section-title {
+            color: #4da3ff;
+        }
+
+        /* ===============================
+           ABOUT SECTION
+        ================================== */
+        .about {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        /* ===============================
+           COUNTER SECTION
+        ================================== */
+        .counter-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .counter-box {
+            background: white;
+            padding: 30px;
+            width: 220px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        body.dark-mode .counter-box {
+            background: #1f1f1f;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .counter-box i {
+            font-size: 40px;
+            color: #0d6efd;
+            margin-bottom: 10px;
+        }
+
+        .counter {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        /* ===============================
+           COURSES SECTION
+        ================================== */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .course-card {
+            background: #1f1f1f;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-card i {
+            font-size: 50px;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+
+        /* ===============================
+           GALLERY SECTION
+        ================================== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===============================
+           TESTIMONIAL SECTION
+        ================================== */
+        .testimonial-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .testimonial {
+            background: #1f1f1f;
+        }
+
+        /* ===============================
+           CONTACT SECTION
+        ================================== */
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        /* ===============================
+           FOOTER
+        ================================== */
+        footer {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .social-icons i {
+            margin: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: yellow;
+        }
+
+        /* ===============================
+           ANIMATIONS
+        ================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===============================
+           RESPONSIVE DESIGN
+        ================================== */
+        @media(max-width: 768px) {
+
+            nav ul {
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: #0d6efd;
+                flex-direction: column;
+                width: 220px;
+                display: none;
+                padding: 20px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===============================
+         HEADER SECTION
+    ================================== -->
+    <header>
+        <div class="navbar">
+
+            <!-- School Logo -->
+            <div class="logo">
+                <i class="fa-solid fa-school"></i> Bright Future School
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav>
+                <ul id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ===============================
+         HERO / HOME SECTION
+    ================================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 id="animated-text">Welcome to Bright Future School</h1>
+            <p>Building Knowledge, Creativity, and Success</p>
+
+            <!-- CTA Buttons -->
+            <button class="btn" onclick="showMessage()">
+                Explore More
+            </button>
+
+            <button class="btn" id="mode-toggle">
+                Dark / Light Mode
+            </button>
+        </div>
+    </section>
+
+    <!-- ===============================
+         ABOUT SECTION
+    ================================== -->
+    <section id="about">
+
+        <h2 class="section-title">About Our School</h2>
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200"
+                alt="School">
+
+            <div class="about-text">
+                <h3>Our Mission</h3>
+                <p>
+                    Our mission is to provide quality education that empowers
+                    students with knowledge, discipline, and leadership skills.
+                </p>
+
+                <h3>Our Vision</h3>
+                <p>
+                    We aim to create a safe and innovative learning environment
+                    where students can achieve academic excellence and personal growth.
+                </p>
+
+                <h3>Facilities</h3>
+                <p>
+                    Smart classrooms, science labs, sports complex,
+                    computer labs, library, and transportation facilities.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         COUNTER SECTION
+    ================================== -->
+    <section>
+        <h2 class="section-title">Our Achievements</h2>
+
+        <div class="counter-container">
+
+            <div class="counter-box">
+                <i class="fa-solid fa-user-graduate"></i>
+                <div class="counter" data-target="2500">0</div>
+                <p>Students</p>
+            </div>
+
+            <div class="counter-box">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <div class="counter" data-target="120">0</div>
+                <p>Teachers</p>
+            </div>
+
+            <div class="counter-box">
+                <i class="fa-solid fa-book"></i>
+                <div class="counter" data-target="35">0</div>
+                <p>Courses</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         COURSES SECTION
+    ================================== -->
+    <section id="courses">
+
+        <h2 class="section-title">Popular Courses</h2>
+
+        <div class="courses-container">
+
+            <!-- Course Card 1 -->
+            <div class="course-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Computer Science</h3>
+                <p>
+                    Learn programming, web development,
+                    and modern technology concepts.
+                </p>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="course-card">
+                <i class="fa-solid fa-flask"></i>
+                <h3>Science</h3>
+                <p>
+                    Explore physics, chemistry,
+                    and biology with practical learning.
+                </p>
+            </div>
+
+            <!-- Course Card 3 -->
+            <div class="course-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Commerce</h3>
+                <p>
+                    Study accounting, economics,
+                    and business management skills.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         GALLERY SECTION
+    ================================== -->
+    <section id="gallery">
+
+        <h2 class="section-title">School Gallery</h2>
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200"
+                alt="">
+
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1200"
+                alt="">
+
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200"
+                alt="">
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         TESTIMONIAL SECTION
+    ================================== -->
+    <section id="testimonials">
+
+        <h2 class="section-title">Student Testimonials</h2>
+
+        <div class="testimonial-container">
+
+            <div class="testimonial">
+                <p>
+                    "This school helped me improve my confidence and academic skills."
+                </p>
+                <h4>- Rahul Sharma</h4>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    "The teachers are very supportive and the environment is amazing."
+                </p>
+                <h4>- Priya Verma</h4>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    "I love the smart classrooms and practical learning experience."
+                </p>
+                <h4>- Aman Singh</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         CONTACT SECTION
+    ================================== -->
+    <section id="contact">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <!-- Contact Form -->
+        <form class="contact-form" id="contactForm">
+
+            <input type="text" id="name" placeholder="Enter Your Name">
+
+            <input type="email" id="email" placeholder="Enter Your Email">
+
+            <textarea id="message" rows="5"
+                placeholder="Enter Your Message"></textarea>
+
+            <button type="submit" class="btn">
+                Submit
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ===============================
+         FOOTER SECTION
+    ================================== -->
+    <footer>
+
+        <p>
+            © 2026 Bright Future School | All Rights Reserved
+        </p>
+
+        <!-- Social Media Icons -->
+        <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-youtube"></i>
+        </div>
+
+    </footer>
+
+    <!-- ===============================
+         JAVASCRIPT SECTION
+    ================================== -->
+    <script>
+
+        /* ===============================
+           MOBILE NAVIGATION TOGGLE
+        ================================== */
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+
+        /* ===============================
+           DARK / LIGHT MODE TOGGLE
+        ================================== */
+        const modeToggle = document.getElementById("mode-toggle");
+
+        modeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+        });
+
+        /* ===============================
+           EXPLORE BUTTON MESSAGE
+        ================================== */
+        function showMessage() {
+            alert("Welcome to Our School!");
+        }
+
+        /* ===============================
+           CONTACT FORM VALIDATION
+        ================================== */
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            // Email Validation Pattern
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Empty Field Validation
+            if(name === "" || email === "" || message === "") {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            // Email Validation
+            if(!emailPattern.test(email)) {
+                alert("Please enter a valid email.");
+                return;
+            }
+
+            // Success Message
+            alert("Form submitted successfully!");
+
+            // Reset Form
+            form.reset();
+        });
+
+        /* ===============================
+           ANIMATED COUNTERS
+        ================================== */
+        const counters = document.querySelectorAll(".counter");
+
+        counters.forEach(counter => {
+
+            counter.innerText = "0";
+
+            const updateCounter = () => {
+
+                const target = +counter.getAttribute("data-target");
+                const current = +counter.innerText;
+
+                const increment = target / 100;
+
+                if(current < target) {
+                    counter.innerText =
+                        `${Math.ceil(current + increment)}`;
+
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+
+            updateCounter();
+        });
+
+        /* ===============================
+           ANIMATED TEXT EFFECT
+        ================================== */
+        const text = document.getElementById("animated-text");
+
+        const messages = [
+            "Welcome to Bright Future School",
+            "Learn, Grow, Succeed",
+            "Education for a Better Tomorrow"
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % messages.length;
+            text.innerText = messages[index];
+        }, 3000);
+
+    </script>
+
+</body>
+</html>    
